@@ -1426,6 +1426,22 @@ impl Builder {
         self
     }
 
+    /// Sets the header table size for HTTP/2.
+    #[cfg(feature = "http2")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
+    pub fn http2_header_table_size(&mut self, size: impl Into<Option<u32>>) -> &mut Self {
+        self.h2_builder.header_table_size(size);
+        self
+    }
+
+    /// Sets the maximum number of concurrent streams for HTTP/2.
+    #[cfg(feature = "http2")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
+    pub fn http2_max_concurrent_streams(&mut self, max: impl Into<Option<u32>>) -> &mut Self {
+        self.h2_builder.max_concurrent_streams(max);
+        self
+    }
+
     /// Sets an interval for HTTP2 Ping frames should be sent to keep a
     /// connection alive.
     ///
@@ -1535,6 +1551,49 @@ impl Builder {
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
     pub fn http2_max_send_buf_size(&mut self, max: usize) -> &mut Self {
         self.h2_builder.max_send_buf_size(max);
+        self
+    }
+
+    // -- HTTP/2 fingerprinting methods (phantomhttp patch) --
+
+    /// Sets the SETTINGS frame parameter ordering for HTTP/2 fingerprinting.
+    #[cfg(feature = "http2")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
+    pub fn http2_settings_order(
+        &mut self,
+        order: [h2::frame::SettingsOrder; 8],
+    ) -> &mut Self {
+        self.h2_builder.http2_settings_order(order);
+        self
+    }
+
+    /// Sets the pseudo-header ordering for HTTP/2 HEADERS frames.
+    #[cfg(feature = "http2")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
+    pub fn http2_pseudo_header_order(
+        &mut self,
+        order: [h2::frame::PseudoOrder; 4],
+    ) -> &mut Self {
+        self.h2_builder.http2_pseudo_header_order(order);
+        self
+    }
+
+    /// Sets PRIORITY frames to send at connection startup.
+    #[cfg(feature = "http2")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
+    pub fn http2_priority_frames(
+        &mut self,
+        priorities: std::borrow::Cow<'static, [h2::frame::Priority]>,
+    ) -> &mut Self {
+        self.h2_builder.http2_priority_frames(priorities);
+        self
+    }
+
+    /// Sets the first stream ID for HTTP/2 requests.
+    #[cfg(feature = "http2")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
+    pub fn http2_initial_stream_id(&mut self, stream_id: u32) -> &mut Self {
+        self.h2_builder.http2_initial_stream_id(stream_id);
         self
     }
 
